@@ -1,0 +1,89 @@
+@font-face {
+  font-family: Archivo;
+  src: url(fonts/archivo.woff2) format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+:root {
+  --ink: #2b2e83;
+  --white: #fff;
+  --yellow: #ffd94a;
+  --pink: #f6b3c6;
+  --blue: #a9d3ee;
+  --gap: clamp(1.25rem, 5vw, 5rem);
+  --span: 11.98;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ink); color: var(--ink); font: 400 1.125rem/1.55 Archivo, system-ui, sans-serif; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 4px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 1; padding: .5rem 1rem; background: var(--white); }
+
+h2 { font-size: clamp(2rem, 5vw, 3.75rem); font-weight: 800; font-stretch: 118%; line-height: 1.02; letter-spacing: -.025em; text-wrap: balance; }
+h3 { font-size: 1.375rem; font-weight: 750; line-height: 1.2; }
+.tech { font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; font-weight: 700; }
+
+/* The first sheet of the form, with its three copies behind it. */
+.hero { --step: clamp(.5rem, 1.3vw, 1.1rem); padding: var(--step) calc(var(--step) * 4) calc(var(--step) * 4) var(--step); }
+.sheet {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 3rem;
+  min-height: calc(100svh - var(--step) * 5); padding: clamp(1.25rem, 4vw, 4rem);
+  background: var(--white);
+  box-shadow: var(--step) var(--step) var(--yellow), calc(var(--step) * 2) calc(var(--step) * 2) var(--pink), calc(var(--step) * 3) calc(var(--step) * 3) var(--blue);
+  animation: fan .7s cubic-bezier(.2, .8, .2, 1);
+}
+@keyframes fan { from { box-shadow: 0 0 var(--yellow), 0 0 var(--pink), 0 0 var(--blue); } }
+h1 { font-size: clamp(3rem, 14.2vw, 14rem); font-weight: 850; font-stretch: 112%; line-height: .84; letter-spacing: -.045em; margin-left: -.05em; }
+h1 span { display: block; }
+.intro { display: grid; gap: 1rem; max-width: 40rem; margin-left: auto; }
+.lead { font-size: clamp(1.25rem, 2.1vw, 1.75rem); line-height: 1.35; font-weight: 500; }
+
+section, footer { padding: clamp(4rem, 9vw, 8rem) var(--gap); }
+.projects { background: var(--yellow); }
+.work { background: var(--pink); }
+.tools { background: var(--blue); }
+
+.feature { display: grid; grid-template-columns: 1.7fr 1fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: end; margin-top: clamp(3rem, 6vw, 5rem); }
+.feature > div { display: grid; gap: 1rem; }
+.feature h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 800; font-stretch: 112%; letter-spacing: -.02em; }
+.flip { grid-template-columns: 1fr 1.7fr; }
+.flip .shot { order: 1; }
+.more { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem clamp(1.5rem, 5vw, 5rem); margin-top: clamp(4rem, 8vw, 7rem); }
+.more li { display: grid; gap: .4rem; align-content: start; max-width: 34rem; }
+
+/* Every bar shares one scale: --from and --to are years after 2015. */
+.years { position: relative; height: 1.6em; margin-top: 3rem; font-weight: 600; }
+.years i { position: absolute; left: calc(var(--y) / var(--span) * 100%); font-style: normal; }
+.years::after { content: "Now"; position: absolute; right: 0; }
+.work li { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: .75rem clamp(1rem, 3vw, 3rem); padding-bottom: 2.75rem; }
+.work li:last-child { padding-bottom: 0; }
+.bar { --to: var(--span); grid-column: 1 / -1; height: 1.1rem; background: rgb(43 46 131 / .13); }
+.bar::before { content: ""; display: block; height: 100%; margin-left: calc(var(--from) / var(--span) * 100%); width: calc((var(--to) - var(--from)) / var(--span) * 100%); background: var(--ink); }
+
+dl { display: grid; margin-top: 3rem; gap: 1.25rem; }
+dl > div { display: grid; grid-template-columns: minmax(9rem, 1fr) 3fr; gap: 1rem clamp(1rem, 3vw, 3rem); }
+dt { font-weight: 750; }
+dd { font-size: clamp(1.125rem, 1.8vw, 1.5rem); line-height: 1.35; font-weight: 500; max-width: 46rem; }
+
+footer { color: var(--white); }
+footer p { margin-top: 1.5rem; font-size: clamp(1.25rem, 2.1vw, 1.75rem); line-height: 1.4; max-width: 38rem; }
+
+@media (max-width: 48rem) {
+  h1 { font-size: 18.5vw; }
+  .feature, .flip, .more { grid-template-columns: 1fr; }
+  .flip .shot { order: 0; }
+  .work li { grid-template-columns: 1fr; gap: .5rem; }
+  dl > div { grid-template-columns: 1fr; gap: .1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sheet { animation: none; }
+}
